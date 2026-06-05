@@ -8,6 +8,11 @@ export default async function Home() {
     .from("courses")
     .select("*");
 
+  const { data: profile } = await supabase
+    .from("profile")
+    .select("*")
+    .single();
+
   if (error) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#09090B] text-white">
@@ -25,9 +30,12 @@ export default async function Home() {
 
         <section className="flex-1 p-6">
           <div className="grid gap-4 lg:grid-cols-3">
-            
+
             <div className="lg:col-span-2">
-              <HeroCard />
+              <HeroCard
+                name={profile?.name ?? "Student"}
+                streak={profile?.streak ?? 0}
+              />
             </div>
 
             <article className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
